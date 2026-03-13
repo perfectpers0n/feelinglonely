@@ -1,71 +1,182 @@
 <!DOCTYPE html>
 <html>
 <head>
+
 <title>Ruang Hati</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
 <style>
+
+*{
+box-sizing:border-box;
+}
+
 body{
-font-family:Arial;
-background:#111;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#141e30,#243b55);
 color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+overflow:hidden;
+}
+
+.container{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+padding:35px;
+border-radius:20px;
+width:90%;
+max-width:520px;
 text-align:center;
-padding:40px;
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+animation:fade 1s;
+}
+
+h1{
+font-weight:600;
+margin-bottom:10px;
+}
+
+p{
+opacity:0.85;
 }
 
 textarea{
-width:80%;
-height:100px;
-margin:10px;
+width:100%;
+height:80px;
+margin:12px 0;
+border:none;
+border-radius:12px;
+padding:10px;
+font-family:'Poppins',sans-serif;
+resize:none;
 }
 
 button{
-padding:10px 20px;
+margin-top:20px;
+padding:12px 28px;
+border:none;
+border-radius:25px;
+background:#ff6b9a;
+color:white;
 font-size:16px;
+cursor:pointer;
+transition:0.3s;
 }
+
+button:hover{
+transform:scale(1.05);
+background:#ff4f86;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
 </style>
 
 </head>
 
 <body>
 
-<div id="awal">
+<div class="container">
+
+<!-- HALAMAN 1 -->
+
+<div id="page1">
 
 <h1>Kita mulai dari awal ya</h1>
 
-<p>Kadang hati hanya butuh tempat untuk bercerita.</p>
+<p>
+Kadang hati hanya butuh tempat untuk bercerita.
+Kalau kamu sampai di sini,
+mungkin ada sesuatu yang ingin kamu keluarkan.
+</p>
+
+<p><i>pencet tombol ini dong</i></p>
 
 <button onclick="mulai()">Mulai</button>
 
 </div>
 
-<div id="pertanyaan" style="display:none;">
 
-<h2>Ruang Hati</h2>
+<!-- HALAMAN 2 -->
+
+<div id="page2" style="display:none">
 
 <p>Kenapa kamu belum mempunyai pasangan sampai saat ini?</p>
 <textarea></textarea>
 
-<p>Apakah kamu merasa kurang pantas bagi seseorang?</p>
+<p>Apakah kamu merasa kurang pantas bagi seseorang? Mengapa?</p>
 <textarea></textarea>
 
 <p>Jika orang yang kamu suka membaca ini, apa yang ingin kamu katakan?</p>
 <textarea></textarea>
 
-<br><br>
+<button onclick="selesai()">Kirim Cerita</button>
 
-<button onclick="kirim()">Kirim</button>
+</div>
+
+
+<!-- HALAMAN 3 -->
+
+<div id="page3" style="display:none">
+
+<h2>Terima kasih sudah berbagi cerita</h2>
+
+<p id="motivasi"></p>
+
+</div>
 
 </div>
 
 <script>
 
+let motivasi = [
+
+"Kamu tidak sendirian. Banyak orang juga sedang berjuang dengan perasaannya.",
+
+"Tidak semua hal harus terjadi sekarang. Kadang waktu hanya sedang menyiapkan yang terbaik.",
+
+"Kamu pantas dicintai oleh seseorang yang benar-benar melihat nilai dirimu.",
+
+"Jangan terlalu keras pada dirimu sendiri. Kamu sudah berjalan sejauh ini.",
+
+"Seseorang di masa depan mungkin sedang berdoa untuk bertemu dengan orang seperti kamu.",
+
+"Tidak apa-apa jika perjalananmu berbeda dari orang lain.",
+
+"Mungkin sekarang belum waktunya, tapi bukan berarti tidak akan pernah datang."
+
+];
+
 function mulai(){
-document.getElementById("awal").style.display="none";
-document.getElementById("pertanyaan").style.display="block";
+
+document.getElementById("page1").style.display="none";
+document.getElementById("page2").style.display="block";
+
 }
 
-function kirim(){
-alert("Terima kasih sudah berbagi cerita ❤️");
+function selesai(){
+
+document.getElementById("page2").style.display="none";
+document.getElementById("page3").style.display="block";
+
+let random = Math.floor(Math.random()*motivasi.length);
+
+document.getElementById("motivasi").innerText = motivasi[random];
+
 }
 
 </script>
